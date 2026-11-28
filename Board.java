@@ -68,8 +68,17 @@ public class Board extends JPanel implements ActionListener {
             controls.add(createButton("HARD DROP", this::hardDrop));
             return controls;
 
+    }
 
-
+    private JButton createButton(String label, Runnable action) {
+            JButton button = new JButton(label);
+            button.setForeground(Color.WHITE);
+            button.setBackground(new Color(45, 54, 68));
+            button.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 11));
+            button.setFocusPainted(false);
+            button.setBorder(BorderFactory.createLineBorder(new Color(75, 88, 106)));
+            button.addActionListener(event -> action.run());
+            return button;
     }
 
 }
