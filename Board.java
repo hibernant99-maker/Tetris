@@ -138,6 +138,14 @@ public class Board extends JPanel implements ActionListener {
     }
       refresh();
     }
+    private int[][] copyShape(int[][] shape) {
+      int[][] copy = new int[shape.length][];
+      for (int row = 0; row < shape.length; row++) {
+      copy[row] = shape[row].clone();
+    }
+      return copy;
+    }
+
 
 
 
