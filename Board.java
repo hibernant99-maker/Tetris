@@ -112,31 +112,31 @@ public class Board extends JPanel implements ActionListener {
     });
     }
     private void fillNextQueue() {
-    while (nextPieces.size() < 5) {
-    if (pieceBag.isEmpty()) {
-    for (int type = 0; type < shapes.length; type++) {
-    pieceBag.add(type);
+      while (nextPieces.size() < 5) {
+      if (pieceBag.isEmpty()) {
+      for (int type = 0; type < shapes.length; type++) {
+      pieceBag.add(type);
     }
-    Collections.shuffle(pieceBag);
+      Collections.shuffle(pieceBag);
     }
-    nextPieces.add(pieceBag.remove(0)); 
+      nextPieces.add(pieceBag.remove(0)); 
     }
     }
     private void spawnNextPiece() {
-    fillNextQueue();
-    int type = nextPieces.remove();
-    fillNextQueue();
-    canHold = true;
-    setCurrentPiece(type);
+      fillNextQueue();
+      int type = nextPieces.remove();
+      fillNextQueue();
+      canHold = true;
+      setCurrentPiece(type);
     }
     private void setCurrentPiece(int type) {
-    int[][] shape = copyShape(shapes[type]);
-    currentPiece = new Tetromino((BOARD_WIDTH - shape[0].length) / 2, 0, shape, type + 1);
-    if (!checkCollision(currentPiece.getX(), currentPiece.getY(), currentPiece.getShape())) {
-    isGameOver = true;
-    timer.stop();
+      int[][] shape = copyShape(shapes[type]);
+      currentPiece = new Tetromino((BOARD_WIDTH - shape[0].length) / 2, 0, shape, type + 1);
+      if (!checkCollision(currentPiece.getX(), currentPiece.getY(), currentPiece.getShape())) {
+      isGameOver = true;
+      timer.stop();
     }
-    refresh();
+      refresh();
     }
 
 
