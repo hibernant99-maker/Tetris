@@ -96,10 +96,6 @@ public class Board extends JPanel implements ActionListener {
         bindKey("P", "pause", this::togglePause);
         bindKey("R","restart",this::restartGame);
 
-
-        
-
-
     }
     private void bindKey(String stroke, String name, Runnable action) {
         KeyStroke keyStroke = KeyStroke.getKeyStroke(stroke);
@@ -112,56 +108,56 @@ public class Board extends JPanel implements ActionListener {
     });
     }
     private void fillNextQueue() {
-      while (nextPieces.size() < 5) {
-      if (pieceBag.isEmpty()) {
-      for (int type = 0; type < shapes.length; type++) {
-      pieceBag.add(type);
+        while (nextPieces.size() < 5) {
+        if (pieceBag.isEmpty()) {
+        for (int type = 0; type < shapes.length; type++) {
+        pieceBag.add(type);
     }
-      Collections.shuffle(pieceBag);
+        Collections.shuffle(pieceBag);
     }
-      nextPieces.add(pieceBag.remove(0)); 
+        nextPieces.add(pieceBag.remove(0)); 
     }
     }
     private void spawnNextPiece() {
-      fillNextQueue();
-      int type = nextPieces.remove();
-      fillNextQueue();
-      canHold = true;
-      setCurrentPiece(type);
+        fillNextQueue();
+        int type = nextPieces.remove();
+        fillNextQueue();
+        canHold = true;
+        setCurrentPiece(type);
     }
     private void setCurrentPiece(int type) {
-      int[][] shape = copyShape(shapes[type]);
-      currentPiece = new Tetromino((BOARD_WIDTH - shape[0].length) / 2, 0, shape, type + 1);
-      if (!checkCollision(currentPiece.getX(), currentPiece.getY(), currentPiece.getShape())) {
-      isGameOver = true;
-      timer.stop();
+        int[][] shape = copyShape(shapes[type]);
+        currentPiece = new Tetromino((BOARD_WIDTH - shape[0].length) / 2, 0, shape, type + 1);
+        if (!checkCollision(currentPiece.getX(), currentPiece.getY(), currentPiece.getShape())) {
+        isGameOver = true;
+        timer.stop();
     }
-      refresh();
+        refresh();
     }
     private int[][] copyShape(int[][] shape) {
-      int[][] copy = new int[shape.length][];
-      for (int row = 0; row < shape.length; row++) {
-      copy[row] = shape[row].clone();
+        int[][] copy = new int[shape.length][];
+        for (int row = 0; row < shape.length; row++) {
+        copy[row] = shape[row].clone();
     }
-      return copy;
+        return copy;
     }
     private boolean checkCollision(int newX, int newY, int[][] shape) {
-      for (int row = 0; row < shape.length; row++) {
-      for (int column = 0; column < shape[row].length; column++) {
-      if (shape[row][column] == 0) {
-      continue;
+        for (int row = 0; row < shape.length; row++) {
+        for (int column = 0; column < shape[row].length; column++) {
+        if (shape[row][column] == 0) {
+        continue;
     }
-      int boardX = newX + column;
-      int boardY = newY + row;
-      if (boardX < 0 || boardX >= BOARD_WIDTH || boardY >= BOARD_HEIGHT) {
-      return false;
+       int boardX = newX + column;
+       int boardY = newY + row;
+       if (boardX < 0 || boardX >= BOARD_WIDTH || boardY >= BOARD_HEIGHT) {
+       return false;
     }
-      if (boardY >= 0 && board[boardY][boardX] != 0) {
-      return false;
+       if (boardY >= 0 && board[boardY][boardX] != 0) {
+       return false;
     }
     }
     }
-      return true;
+       return true;
     }
 
 
