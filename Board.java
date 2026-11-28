@@ -81,8 +81,25 @@ public class Board extends JPanel implements ActionListener {
         return button;
     }
 
-    public void installKeyBinging() {
+    public void installKeyBinding() {
         bindKey("LEFT", "move-left", () -> movePiece(-1, 0));
+        bindKey("A", "move-left-a", () -> movePiece(-1, 0));
+        bindKey("RIGHT", "move-right", () -> movePiece(1, 0));
+        bindKey("D", "move-right-d", () -> movePiece(1, 0));
+        bindKey("DOWN", "soft-drop", this::softDrop);
+        bindKey("S","soft-drop-s",this::softDrop);
+        bindKey("UP", "rotate-clockwise", () -> rotateCurrentPiece(true));
+        bindKey("X", "rotate-clockwise", () -> rotateCurrentPiece(true));
+        bindKey("Z", "rotate-counterclockwise", () -> rotateCurrentPiece(false));
+        bindKey("SPACE", "hard-drop", this::hardDrop);
+        bindKey("C", "hold", this::holdPiece);
+        bindKey("P", "pause", this::togglePause);
+        bindKey("R","restart",this::restartGame);
+
+
+        
+
+
     }
     
 
