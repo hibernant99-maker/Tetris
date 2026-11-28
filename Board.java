@@ -111,6 +111,18 @@ public class Board extends JPanel implements ActionListener {
     }
     });
     }
+    private void fillNextQueue() {
+    while (nextPieces.size() < 5) {
+    if (pieceBag.isEmpty()) {
+    for (int type = 0; type < shapes.length; type++) {
+    pieceBag.add(type);
+}
+    Collections.shuffle(pieceBag);
+}
+    nextPieces.add(pieceBag.remove(0)); 
+}
+}
+
 
 
 
