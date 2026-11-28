@@ -101,6 +101,17 @@ public class Board extends JPanel implements ActionListener {
 
 
     }
-    
+    private void bindKey(String stroke, String name, Runnable action) {
+        KeyStroke keyStroke = KeyStroke.getKeyStroke(stroke);
+        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(keyStroke, name);
+        getActionMap().put(name, new AbstractAction() {
+        @Override
+        public void actionPerformed(ActionEvent event) {
+        action.run();
+    }
+    });
+    }
+
+
 
 }
