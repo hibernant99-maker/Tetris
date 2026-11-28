@@ -54,6 +54,22 @@ public class Board extends JPanel implements ActionListener {
 
     private JPanel createControls() {
             JPanel controls = new JPanel(new GridBagLayout(2, 4, 6, 6));
+            controls.setBorder(BorderFactory.createEmptyBorder(8, 10, 10, 10));
+            controls.setBackground(new Color(16, 19, 27));
+            controls.setPreferredSize(new Dimension(400, 112));
+            controls.add(createButton("HOLD", this::holdPiece));
+            controls.add(createButton("ROTATE", () -> rotateCurrentPiece(true)));
+            pauseButton = createButton("PAUSE", this::togglePause);
+            controls.add(pauseButton);
+            controls.add(createButton("NEW GAME", this::restartGame));
+            controls.add(createButton("LEFT", () -> movePiece(-1, 0)));
+            controls.add(createButton("SOFT DROP", this::softDrop));
+            controls.add(createButton("RIGHT", () -> movePiece(1, 0)));
+            controls.add(createButton("HARD DROP", this::hardDrop));
+            return controls;
+
+
+
     }
 
 }
