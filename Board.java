@@ -9,32 +9,34 @@ import java.util.List;
 import java.util.Queue;
 
 public class Board extends JPanel implements ActionListener {
-    private static final int B_width = 10;
-    private static final int B_height = 20;
-    private static final int Tile_size = 26;
-    private static final int privew_size = 13;
-    private static final int start_delay = 500;
-    private static final int[] horizontal_kicks = { 0, -1, 1, -2, 2 };
-    private static final Color[] colors = { Color.CYAN, Color.BLUE, Color.ORANGE, Color.YELLOW, Color.GREEN,
+    private static final int BOARD_WIDTH = 10;
+    private static final int BOARD_HEIGHT = 20;
+    private static final int TILE_SIZE = 26;
+    private static final int PREVIEW_SIZE = 13;
+    private static final int START_DELAY = 500;
+    private static final int[] HORIZONTAL_KICKS = { 0, -1, 1, -2, 2 };
+    private static final Color[] COLORS = { Color.CYAN, Color.BLUE, Color.ORANGE, Color.YELLOW, Color.GREEN,
             Color.MAGENTA, Color.RED };
     private final int[][][] shapes = {
             { { 1, 1, 1, 1 } }, { { 1, 0, 0 }, { 1, 1, 1 } }, { { 0, 0, 1 }, { 1, 1, 1 } },
             { { 1, 1 }, { 1, 1 } }, { { 0, 1, 1 }, { 1, 1, 0 } }, { { 0, 1, 0 }, { 1, 1, 1 } },
             { { 1, 1, 0 }, { 0, 1, 1 } }
     };
-    private int[][] board = new int[B_width][B_height];
-    private final Queue<Integer> nextpieces = new ArrayDeque<>();
+    private int[][] board = new int[BOARD_WIDTH][BOARD_HEIGHT];
+    private final Queue<Integer> nextPieces = new ArrayDeque<>();
     private final List<Integer> pieceBag = new ArrayList<>();
-    private final Timer timer;
+    private final Timer timer; 
     private final GameCanvas gameCanvas;
     private Tetromino currentPiece;
     private JButton pauseButton;
-    private int heldTyep = -1;
+    private int heldType = -1;
+    private int score;
     private int lines;
     private int level = 1;
-    private boolean is_Hold = true;
-    private boolean isPause;
-    private boolean is_gameover;
+    private boolean canHold = true;
+    private boolean isPaused;
+    private boolean isGameOver;
+
 
     public Board() {
             setLayout(new BorderLayout());
@@ -141,24 +143,53 @@ public class Board extends JPanel implements ActionListener {
     }
         return copy;
     }
+
     private boolean checkCollision(int newX, int newY, int[][] shape) {
-        for (int row = 0; row < shape.length; row++) {
-        for (int column = 0; column < shape[row].length; column++) {
-        if (shape[row][column] == 0) {
-        continue;
+            for (int row = 0; row < shape.length; row++) {
+                    for (int column = 0; column < shape[row].length; column++) {
+                            if (shape[row][column] == 0) {
+                                    continue;
+                            }
+                            int boardX = newX + column;
+                            int boardY = newY + row;
+                            if (boardX < 0 || boardX >= BOARD_WIDTH || boardY >= BOARD_HEIGHT) {
+                                    return false;
+                            }
+                            if (boardY >= 0 && board[boardY][boardX] != 0) {
+                                    return false;
+                            }
+                    }
+            }
+            return true;
     }
-       int boardX = newX + column;
-       int boardY = newY + row;
-       if (boardX < 0 || boardX >= BOARD_WIDTH || boardY >= BOARD_HEIGHT) {
-       return false;
+
+    private void movePiece(int deltaX, int deltaY) {
+            if (isPaused || isGameOver || currentPiece == null) {
+                    return;
+            }
+            int newX = currentPiece.getX() + deltaX;
+            int newY = currentPiece.getY() + deltaY;
+            if (checkCollision(newX, newY, currentPiece.getShape())) {
+                    currentPiece.setX(newX);
+                    currentPiece.setY(newY);
+                    refresh();
+            }
     }
-       if (boardY >= 0 && board[boardY][boardX] != 0) {
-       return false;
+      private void softDrop() {
+        if (isPaused || isGameOver || currentPiece == null) {
+            return;
+        }
+        int newY = currentPiece.getY() + 1;
+        if (checkCollision(currentPiece.getX(), newY, currentPiece.getShape())) {
+            currentPiece.setY(newY);
+            score++;
+            refresh();
+        }
     }
-    }
-    }
-       return true;
-    }
+
+
+
+   
 
 
 
