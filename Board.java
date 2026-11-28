@@ -145,6 +145,24 @@ public class Board extends JPanel implements ActionListener {
     }
       return copy;
     }
+    private boolean checkCollision(int newX, int newY, int[][] shape) {
+      for (int row = 0; row < shape.length; row++) {
+      for (int column = 0; column < shape[row].length; column++) {
+      if (shape[row][column] == 0) {
+      continue;
+    }
+      int boardX = newX + column;
+      int boardY = newY + row;
+      if (boardX < 0 || boardX >= BOARD_WIDTH || boardY >= BOARD_HEIGHT) {
+      return false;
+    }
+      if (boardY >= 0 && board[boardY][boardX] != 0) {
+      return false;
+    }
+    }
+    }
+      return true;
+    }
 
 
 
