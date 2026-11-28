@@ -129,6 +129,15 @@ public class Board extends JPanel implements ActionListener {
     canHold = true;
     setCurrentPiece(type);
     }
+    private void setCurrentPiece(int type) {
+    int[][] shape = copyShape(shapes[type]);
+    currentPiece = new Tetromino((BOARD_WIDTH - shape[0].length) / 2, 0, shape, type + 1);
+    if (!checkCollision(currentPiece.getX(), currentPiece.getY(), currentPiece.getShape())) {
+    isGameOver = true;
+    timer.stop();
+    }
+    refresh();
+    }
 
 
 
