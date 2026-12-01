@@ -145,46 +145,60 @@ public class Board extends JPanel implements ActionListener {
     }
 
     private boolean checkCollision(int newX, int newY, int[][] shape) {
-            for (int row = 0; row < shape.length; row++) {
-                    for (int column = 0; column < shape[row].length; column++) {
-                            if (shape[row][column] == 0) {
-                                    continue;
-                            }
-                            int boardX = newX + column;
-                            int boardY = newY + row;
-                            if (boardX < 0 || boardX >= BOARD_WIDTH || boardY >= BOARD_HEIGHT) {
-                                    return false;
-                            }
-                            if (boardY >= 0 && board[boardY][boardX] != 0) {
-                                    return false;
-                            }
-                    }
-            }
-            return true;
+            
+        for (int row = 0; row < shape.length; row++) {
+                    
+        for (int column = 0; column < shape[row].length; column++) {
+        if (shape[row][column] == 0) {
+        continue;
+    }
+        int boardX = newX + column;
+        int boardY = newY + row;
+        if (boardX < 0 || boardX >= BOARD_WIDTH || boardY >= BOARD_HEIGHT) {
+        return false;
+    }
+        if (boardY >= 0 && board[boardY][boardX] != 0) {
+        return false;
+    }
+    }
+    }
+        return true;
     }
 
     private void movePiece(int deltaX, int deltaY) {
-            if (isPaused || isGameOver || currentPiece == null) {
-                    return;
-            }
-            int newX = currentPiece.getX() + deltaX;
-            int newY = currentPiece.getY() + deltaY;
-            if (checkCollision(newX, newY, currentPiece.getShape())) {
-                    currentPiece.setX(newX);
-                    currentPiece.setY(newY);
-                    refresh();
-            }
+        if (isPaused || isGameOver || currentPiece == null) {
+        return;
+    }
+        int newX = currentPiece.getX() + deltaX;
+        int newY = currentPiece.getY() + deltaY;
+        if (checkCollision(newX, newY, currentPiece.getShape())) {
+        currentPiece.setX(newX);
+        currentPiece.setY(newY);
+        refresh();
+    }
     }
       private void softDrop() {
         if (isPaused || isGameOver || currentPiece == null) {
-            return;
-        }
+         return;
+     }
         int newY = currentPiece.getY() + 1;
         if (checkCollision(currentPiece.getX(), newY, currentPiece.getShape())) {
-            currentPiece.setY(newY);
-            score++;
-            refresh();
+        currentPiece.setY(newY);
+        score++;
+        refresh();
         }
+    }
+    private void hardDrop() {
+        if (isPaused || isGameOver || currentPiece == null) {
+            return;
+     }
+        int dropDistance = 0;
+        while (checkCollision(currentPiece.getX(), currentPiece.getY() + 1, currentPiece.getShape())) {
+        currentPiece.moveDown();
+        dropDistance++;
+    }
+        score += dropDistance * 2;
+        lockPiece();
     }
 
 
