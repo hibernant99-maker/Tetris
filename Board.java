@@ -210,7 +210,8 @@ public class Board extends JPanel implements ActionListener {
         for (int column = 0; column < shape[row].length; column++) {
         if (clockwise) {
         rotated[column][shape.length - 1 - row] = shape[row][column];
-    } else {
+    }  
+        else {
         rotated[shape[0].length - 1 - column][row] = shape[row][column];
     }
     }
@@ -236,20 +237,21 @@ public class Board extends JPanel implements ActionListener {
     }
 
 private void holdPiece() {
-    if (isPaused || isGameOver || !canHold || currentPiece == null) {
-    return;
+        if (isPaused || isGameOver || !canHold || currentPiece == null) {
+        return;
     }
-    int currentType = currentPiece.getColorIndex() - 1;
-    if (heldType < 0) {
-    heldType = currentType;
-    spawnNextPiece();
-    } else {
-    int swapType = heldType;
-    heldType = currentType;
-    setCurrentPiece(swapType);
+        int currentType = currentPiece.getColorIndex() - 1;
+        if (heldType < 0) {
+        heldType = currentType;
+        spawnNextPiece();
+    }   
+        else {
+        int swapType = heldType;
+        heldType = currentType;
+        setCurrentPiece(swapType);
     }
-    canHold = false;
-    refresh();
+        canHold = false;
+        refresh();
     }
     private void lockPiece() {
         int[][] shape = currentPiece.getShape();
