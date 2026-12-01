@@ -200,6 +200,88 @@ public class Board extends JPanel implements ActionListener {
         score += dropDistance * 2;
         lockPiece();
     }
+    private void rotateCurrentPiece(boolean clockwise) {
+        if (isPaused || isGameOver || currentPiece == null) {
+        return;
+    }
+        int[][] shape = currentPiece.getShape();
+        int[][] rotated = new int[shape[0].length][shape.length];
+        for (int row = 0; row < shape.length; row++) {
+        for (int column = 0; column < shape[row].length; column++) {
+        if (clockwise) {
+        rotated[column][shape.length - 1 - row] = shape[row][column];
+    } else {
+        rotated[shape[0].length - 1 - column][row] = shape[row][column];
+    }
+    }
+    }
+
+        int newX = currentPiece.getX() + (shape[0].length - rotated[0].length) / 2;
+        int newY = currentPiece.getY() + (shape.length - rotated.length) / 2;
+        for (int kick : HORIZONTAL_KICKS) {
+        if (checkCollision(newX + kick, newY, rotated)) {
+        currentPiece.setX(newX + kick);
+        currentPiece.setY(newY);
+        currentPiece.setShape(rotated);
+        refresh();
+        return;
+    }
+    }
+    if (checkCollision(newX, newY - 1, rotated)) {
+        currentPiece.setX(newX);
+        currentPiece.setY(newY - 1);
+        currentPiece.setShape(rotated);
+        refresh();
+    }
+    }
+
+private void holdPiece() {
+    if (isPaused || isGameOver || !canHold || currentPiece == null) {
+    return;
+    }
+    int currentType = currentPiece.getColorIndex() - 1;
+    if (heldType < 0) {
+    heldType = currentType;
+    spawnNextPiece();
+    } else {
+    int swapType = heldType;
+    heldType = currentType;
+    setCurrentPiece(swapType);
+    }
+    canHold = false;
+    refresh();
+    }
+    private void lockPiece() {
+        int[][] shape = currentPiece.getShape();
+        for (int row = 0; row < shape.length; row++) {
+        for (int column = 0; column < shape[row].length; column++) {
+        if (shape[row][column] == 0) {
+        continue;
+    }
+        int boardY = currentPiece.getY() + row;
+        int boardX = currentPiece.getX() + column;
+        if (boardY < 0) {
+        isGameOver = true;
+        timer.stop();
+        refresh();
+        return;
+    }
+        board[boardY][boardX] = currentPiece.getColorIndex();
+    }
+    }
+        clearLines();
+        if (!isGameOver) {
+        spawnNextPiece();
+    }
+        refresh();
+    }
+
+    
+    
+
+
+
+
 
 
 
