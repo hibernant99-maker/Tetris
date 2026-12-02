@@ -307,19 +307,42 @@ private void holdPiece() {
     }
 
     private void togglePause() {
-        if (isGameOver) {
-        return;
+            if (isGameOver) {
+                    return;
+            }
+            isPaused = !isPaused;
+            pauseButton.setText(isPaused ? "RESUME" : "PAUSE");
+            if (isPaused) {
+                    timer.stop();
+            } else {
+                    timer.start();
+            }
+            refresh();
     }
-        isPaused = !isPaused;
-        pauseButton.setText(isPaused ? "RESUME" : "PAUSE");
-        if (isPaused) {
-        timer.stop();
+
+    public void restartGame() {
+            timer.stop();
+            board = new int[BOARD_HEIGHT][BOARD_WIDTH];
+            nextPeices.clear();
+            pieceBag.clear();
+            heldType = -1;
+            score = 0;
+            lines = 0;
+            level = 1;
+            canHold = true;
+            isPaused = false;
+            isGameOver = false;
+            pauseButton.setText("PAUSE");
+            timer.setDelay(START_DELAY);
+            timer.setInitialDelay(START_DELAY);
+            fillNextQueue();
+            spawnNextPiece();
+            if (!isGameOver) {
+                    timer.start();
+            }
+            refresh();
     }
-        else {
-        timer.start();
-    }
-        refresh();
-    }
+    
 
 
     
