@@ -342,7 +342,15 @@ private void holdPiece() {
             }
             refresh();
     }
-    
+
+    private int getGhostY() {
+            int ghostY = currentPiece.getY();
+            while (checkCollision(currentPiece.getX(), ghostY + 1, currentPiece.getShape())) {
+                    ghostY++;
+            }
+            return ghostY;
+    }
+
 
 
     
