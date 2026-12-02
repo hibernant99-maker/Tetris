@@ -351,6 +351,27 @@ private void holdPiece() {
             return ghostY;
     }
 
+    private void refresh() {
+            if (gameCanvas != null) {
+                    gameCanvas.repaint();
+            }
+    }
+    @Override 
+    public void actionPerformed(ActionEvent event) {
+            if (isPaused || isGameOver || currentPiece == null) {
+                    return;
+            }
+            int newY = currentPiece.getY() + 1;
+            if (checkCollision(currentPiece.getX(), newY, currentPiece.getShape())) {
+                    currentPiece.setY(newY);
+            }
+            else {
+                    lockPiece();
+            }
+            refresh();
+                    
+    }
+
 
 
     
