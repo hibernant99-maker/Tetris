@@ -364,13 +364,21 @@ private void holdPiece() {
             int newY = currentPiece.getY() + 1;
             if (checkCollision(currentPiece.getX(), newY, currentPiece.getShape())) {
                     currentPiece.setY(newY);
-            }
-            else {
+            } else {
                     lockPiece();
             }
             refresh();
-                    
+
     }
+
+    private final class GameCanvas extends JPanel {
+            private GameCanvas() {
+                    setOpaque(true);
+                    setBackground(new Color(16, 19, 27));
+                setPreferredSize(new Dimension(400,578));
+        }
+    }
+    
 
 
 
