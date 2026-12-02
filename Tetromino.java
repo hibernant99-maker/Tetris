@@ -3,7 +3,7 @@ public class Tetromino {
     private int x;
     private int y;
     private int[][] shape;
-    private int coloridx;
+    private int colorIndex;
 
     public Tetromino(int x, int y) {
         this.x = x;
@@ -11,11 +11,11 @@ public class Tetromino {
 
     }
 
-    public Tetromino(int x, int y, int[][] shape, int coloridx) {
+    public Tetromino(int x, int y, int[][] shape, int colorIndex) {
         this.x = x;
         this.y = y;
         this.shape = shape;
-        this.coloridx = coloridx;
+        this.colorIndex = colorIndex;
     }
 
     public int getX() {
@@ -42,8 +42,8 @@ public class Tetromino {
         this.shape = shape;
     }
 
-    public int coloridx() {
-        return coloridx;
+    public int getColorIndex() {
+        return colorIndex;
     }
 
     public void moveleft() {

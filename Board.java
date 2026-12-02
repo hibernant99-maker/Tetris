@@ -166,16 +166,16 @@ public class Board extends JPanel implements ActionListener {
     }
 
     private void movePiece(int deltaX, int deltaY) {
-        if (isPaused || isGameOver || currentPiece == null) {
-        return;
-    }
-        int newX = currentPiece.getX() + deltaX;
-        int newY = currentPiece.getY() + deltaY;
-        if (checkCollision(newX, newY, currentPiece.getShape())) {
-        currentPiece.setX(newX);
-        currentPiece.setY(newY);
-        refresh();
-    }
+            if (isPaused || isGameOver || currentPiece == null) {
+                    return;
+            }
+            int newX = currentPiece.getX() + deltaX;
+            int newY = currentPiece.getY() + deltaY;
+            if (checkCollision(newX, newY, currentPiece.getShape())) {
+                    currentPiece.setX(newX);
+                    currentPiece.setY(newY);
+                    refresh();
+            }
     }
       private void softDrop() {
         if (isPaused || isGameOver || currentPiece == null) {
