@@ -280,33 +280,48 @@ private void holdPiece() {
     private void clearLines() {
         int cleared = 0;
         for (int row = BOARD_HEIGHT - 1; row >= 0; row--) {
-            boolean fullRow = true;
-            for (int column = 0; column < BOARD_WIDTH; column++) {
-                if (board[row][column] == 0) {
-                    fullRow = false;
-                    break;
-                }
-            }
-            if (fullRow) {
-                cleared++;
-                for (int clearRow = 0; clearRow <= row; clearRow++) {
-                    board[clearRow] = new int[BOARD_WIDTH];
-                }
-                break;
-            }
-        }
-
-        if (cleared > 0) {
-            int[] lineScores = {0, 100, 300, 500, 800};
-            score += lineScores[Math.min(cleared, 4)] * level;
-            lines += cleared;
-            level = lines / 10 + 1;
-            timer.setDelay(Math.max(80, START_DELAY - (level - 1) * 35));
-            timer.setInitialDelay(timer.getDelay());
-        }
+        boolean fullRow = true;
+        for (int column = 0; column < BOARD_WIDTH; column++) {
+        if (board[row][column] == 0) {
+        fullRow = false;
+        break;
+    }
+    } 
+        if (fullRow) {
+        cleared++;
+        for (int clearRow = 0; clearRow <= row; clearRow++) {
+        board[clearRow] = new int[BOARD_WIDTH];
+    }
+        break;
+    }
     }
 
-    
+        if (cleared > 0) {
+        int[] lineScores = {0, 100, 300, 500, 800};
+        score += lineScores[Math.min(cleared, 4)] * level;
+        lines += cleared;
+        level = lines / 10 + 1;
+        timer.setDelay(Math.max(80, START_DELAY - (level - 1) * 35));
+        timer.setInitialDelay(timer.getDelay());
+    }
+    }
+
+    private void togglePause() {
+        if (isGameOver) {
+        return;
+    }
+        isPaused = !isPaused;
+        pauseButton.setText(isPaused ? "RESUME" : "PAUSE");
+        if (isPaused) {
+        timer.stop();
+    }
+        else {
+        timer.start();
+    }
+        refresh();
+    }
+
+
     
 
 
