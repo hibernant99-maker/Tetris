@@ -296,7 +296,7 @@ private void holdPiece() {
     }
     }
 
-        if (cleared > 0) {
+        if(cleared > 0) {
         int[] lineScores = {0, 100, 300, 500, 800};
         score += lineScores[Math.min(cleared, 4)] * level;
         lines += cleared;
@@ -307,14 +307,15 @@ private void holdPiece() {
     }
 
     private void togglePause() {
-            if (isGameOver) {
-                    return;
+            if(isGameOver) {
+               return;
             }
             isPaused = !isPaused;
             pauseButton.setText(isPaused ? "RESUME" : "PAUSE");
-            if (isPaused) {
+            if(isPaused) {
                     timer.stop();
-            } else {
+            } 
+            else{
                     timer.start();
             }
             refresh();
@@ -358,13 +359,14 @@ private void holdPiece() {
     }
     @Override 
     public void actionPerformed(ActionEvent event) {
-            if (isPaused || isGameOver || currentPiece == null) {
+            if(isPaused || isGameOver || currentPiece == null) {
                     return;
             }
             int newY = currentPiece.getY() + 1;
             if (checkCollision(currentPiece.getX(), newY, currentPiece.getShape())) {
-                    currentPiece.setY(newY);
-            } else {
+                currentPiece.setY(newY);
+            } 
+            else {
                     lockPiece();
             }
             refresh();
