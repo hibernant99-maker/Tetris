@@ -438,16 +438,42 @@ private void holdPiece() {
                     }
             }
     }
-          private void drawTile(Graphics2D g, int x, int y, int colorIndex, boolean ghost) {
+
+    private void drawTile(Graphics2D g, int x, int y, int colorIndex, boolean ghost) {
             Color color = COLORS[colorIndex - 1];
             if (ghost) {
-                color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 80);
+                    color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 80);
             }
             g.setColor(color);
             g.fillRoundRect(x + 2, y + 2, TILE_SIZE - 4, TILE_SIZE - 4, 5, 5);
             g.setColor(ghost ? color.brighter() : color.darker());
             g.drawRoundRect(x + 2, y + 2, TILE_SIZE - 4, TILE_SIZE - 4, 5, 5);
+    }
+          private void drawSidebar(Graphics2D g, int sideX, int topY) {
+            g.setColor(Color.WHITE);
+            g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 11));
+            g.drawString("HOLD", sideX, topY + 14);
+            g.setColor(new Color(30, 36, 47));
+            g.fillRoundRect(sideX - 5, topY + 20, 104, 66, 6, 6);
+            if (heldType >= 0) {
+                drawPreview(g, heldType, sideX - 5, topY + 20, 104, 66);
+            } else {
+                g.setColor(new Color(153, 163, 178));
+                g.drawString("EMPTY", sideX + 27, topY + 57);
+            }
+
+            g.setColor(Color.WHITE);
+            g.drawString("NEXT", sideX, topY + 108);
+            int index = 0;
+            for (int type : nextPieces) {
+                int previewY = topY + 116 + index * 75;
+                g.setColor(new Color(30, 36, 47));
+                g.fillRoundRect(sideX - 5, previewY, 104, 66, 6, 6);
+                drawPreview(g, type, sideX - 5, previewY, 104, 66);
+                index++;
+            }
         }
+
 
 
 
