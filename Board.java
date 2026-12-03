@@ -426,17 +426,29 @@ private void holdPiece() {
             }
             g.dispose();
     }
-          private void drawPiece(Graphics2D g, Tetromino piece, int boardX, int boardY, int pieceY, boolean ghost) {
+
+    private void drawPiece(Graphics2D g, Tetromino piece, int boardX, int boardY, int pieceY, boolean ghost) {
             int[][] shape = piece.getShape();
             for (int row = 0; row < shape.length; row++) {
-                for (int column = 0; column < shape[row].length; column++) {
-                    if (shape[row][column] != 0) {
-                        drawTile(g, boardX + (piece.getX() + column) * TILE_SIZE,
-                                boardY + (pieceY + row) * TILE_SIZE, piece.getColorIndex(), ghost);
+                    for (int column = 0; column < shape[row].length; column++) {
+                            if (shape[row][column] != 0) {
+                                    drawTile(g, boardX + (piece.getX() + column) * TILE_SIZE,
+                                                    boardY + (pieceY + row) * TILE_SIZE, piece.getColorIndex(), ghost);
+                            }
                     }
-                }
             }
+    }
+          private void drawTile(Graphics2D g, int x, int y, int colorIndex, boolean ghost) {
+            Color color = COLORS[colorIndex - 1];
+            if (ghost) {
+                color = new Color(color.getRed(), color.getGreen(), color.getBlue(), 80);
+            }
+            g.setColor(color);
+            g.fillRoundRect(x + 2, y + 2, TILE_SIZE - 4, TILE_SIZE - 4, 5, 5);
+            g.setColor(ghost ? color.brighter() : color.darker());
+            g.drawRoundRect(x + 2, y + 2, TILE_SIZE - 4, TILE_SIZE - 4, 5, 5);
         }
+
 
 
 
