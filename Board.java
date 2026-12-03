@@ -375,9 +375,59 @@ private void holdPiece() {
             private GameCanvas() {
                     setOpaque(true);
                     setBackground(new Color(16, 19, 27));
-                setPreferredSize(new Dimension(400,578));
-        }
+                    setPreferredSize(new Dimension(400, 578));
+            }
     }
+
+    @Override
+            
+        protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+            Graphics2D g = (Graphics2D) graphics.create();
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            int boardX = 16;
+            int boardY = 48;
+            int boardPixelWidth = BOARD_WIDTH * TILE_SIZE;
+            int boardPixelHeight = BOARD_HEIGHT * TILE_SIZE;
+            int sideX = boardX + boardPixelWidth + 18;
+            g.setColor(Color.WHITE);
+            g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 17));
+            g.drawString("TETRIS", boardX, 26);
+            g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 11));
+            g.drawString("SCORE " + score, 98, 25);
+            g.drawString("LINES " + lines, 190, 25);
+            g.drawString("LV " + level, 280, 25);
+            g.setColor(new Color(7, 9, 14));
+            g.fillRect(boardX, boardY, boardPixelWidth, boardPixelHeight);
+            for(int row = 0; row < BOARD_HEIGHT; row++) {
+                for(int column = 0; column < BOARD_WIDTH; column++) {
+                    int x = boardX + column * TILE_SIZE;
+                    int y = boardY + row * TILE_SIZE;
+                    if(board[row][column] != 0) {
+                        drawTile(g, x, y, board[row][column], false);
+                    } else{
+                        g.setColor(new Color(29, 34, 44));
+                        g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
+                    }
+                }
+            }
+            if(currentPiece != null && !isGameOver) {
+                int ghostY = getGhostY();
+                if (ghostY != currentPiece.getY()) {
+                    drawPiece(g, currentPiece, boardX, boardY, ghostY, true);
+                }
+                drawPiece(g, currentPiece, boardX, boardY, currentPiece.getY(), false);
+            }
+            g.setColor(new Color(85, 98, 118));
+            g.drawRect(boardX, boardY, boardPixelWidth, boardPixelHeight);
+               drawSidebar(g, sideX, boardY);
+            if(isPaused || isGameOver) {
+                drawOverlay(g, boardX, boardY, boardPixelWidth, boardPixelHeight);
+            }
+            g.dispose();
+        }
+
+
     
 
 
