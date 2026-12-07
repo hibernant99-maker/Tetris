@@ -476,23 +476,38 @@ private void holdPiece() {
             index++;
         }
     }
-        private void drawPreview(Graphics2D g, int type, int x, int y, int width, int height) {
-            int[][] shape = shapes[type];
-            int shapeWidth = shape[0].length * PREVIEW_SIZE;
-            int shapeHeight = shape.length * PREVIEW_SIZE;
-            int startX = x + (width - shapeWidth) / 2;
-            int startY = y + (height - shapeHeight) / 2;
-            for (int row = 0; row < shape.length; row++) {
-                for (int column = 0; column < shape[row].length; column++) {
-                    if (shape[row][column] != 0) {
-                        g.setColor(COLORS[type]);
-                        g.fillRoundRect(startX + column * PREVIEW_SIZE + 1,
-                                startY + row * PREVIEW_SIZE + 1, PREVIEW_SIZE - 2,
-                                PREVIEW_SIZE - 2, 4, 4);
-                    }
+
+    private void drawPreview(Graphics2D g, int type, int x, int y, int width, int height) {
+        int[][] shape = shapes[type];
+        int shapeWidth = shape[0].length * PREVIEW_SIZE;
+        int shapeHeight = shape.length * PREVIEW_SIZE;
+        int startX = x + (width - shapeWidth) / 2;
+        int startY = y + (height - shapeHeight) / 2;
+        for (int row = 0; row < shape.length; row++) {
+            for (int column = 0; column < shape[row].length; column++) {
+                if (shape[row][column] != 0) {
+                    g.setColor(COLORS[type]);
+                    g.fillRoundRect(startX + column * PREVIEW_SIZE + 1,
+                            startY + row * PREVIEW_SIZE + 1, PREVIEW_SIZE - 2,
+                            PREVIEW_SIZE - 2, 4, 4);
                 }
             }
         }
+    }
+        private void drawOverlay(Graphics2D g, int x, int y, int width, int height) {
+            g.setColor(new Color(0, 0, 0, 175));
+            g.fillRect(x, y, width, height);
+            g.setColor(Color.WHITE);
+            g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 24));
+            String title = isPaused ? "PAUSED" : "GAME OVER";
+            FontMetrics metrics = g.getFontMetrics();
+            g.drawString(title, x + (width - metrics.stringWidth(title)) / 2, y + height / 2);
+            g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
+            String hint = isPaused ? "Press P or RESUME" : "Press R or NEW GAME";
+            g.drawString(hint, x + (width - g.getFontMetrics().stringWidth(hint)) / 2, y + height / 2 + 25);
+        }
+    
+}
 
 
 
