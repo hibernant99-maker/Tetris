@@ -22,7 +22,7 @@ public class Board extends JPanel implements ActionListener {
             { { 1, 1 }, { 1, 1 } }, { { 0, 1, 1 }, { 1, 1, 0 } }, { { 0, 1, 0 }, { 1, 1, 1 } },
             { { 1, 1, 0 }, { 0, 1, 1 } }
     };
-    private int[][] board = new int[BOARD_WIDTH][BOARD_HEIGHT];
+    private int[][] board = new int[BOARD_HEIGHT][BOARD_WIDTH];
     private final Queue<Integer> nextPieces = new ArrayDeque<>();
     private final List<Integer> pieceBag = new ArrayList<>();
     private final Timer timer; 
@@ -49,13 +49,13 @@ public class Board extends JPanel implements ActionListener {
             timer.setCoalesce(true);
             fillNextQueue();
             spawnNextPiece();
-            installKeyBindings();
+            installKeyBinding();
             timer.start();
 
     }
 
     private JPanel createControls() {
-            JPanel controls = new JPanel(new GridBagLayout(2, 4, 6, 6));
+            JPanel controls = new JPanel(new GridLayout(2, 4, 6, 6));
             controls.setBorder(BorderFactory.createEmptyBorder(8, 10, 10, 10));
             controls.setBackground(new Color(16, 19, 27));
             controls.setPreferredSize(new Dimension(400, 112));
@@ -324,7 +324,7 @@ private void holdPiece() {
     public void restartGame() {
             timer.stop();
             board = new int[BOARD_HEIGHT][BOARD_WIDTH];
-            nextPeices.clear();
+            nextPieces.clear();
             pieceBag.clear();
             heldType = -1;
             score = 0;
@@ -374,16 +374,15 @@ private void holdPiece() {
     }
 
     private final class GameCanvas extends JPanel {
-            private GameCanvas() {
-                    setOpaque(true);
-                    setBackground(new Color(16, 19, 27));
-                    setPreferredSize(new Dimension(400, 578));
-            }
-    }
+        private GameCanvas() {
+            setOpaque(true);
+            setBackground(new Color(16, 19, 27));
+            setPreferredSize(new Dimension(400, 578));
+        }
 
-    @Override
-            
-    protected void paintComponent(Graphics graphics) {
+        @Override
+
+        protected void paintComponent(Graphics graphics) {
             super.paintComponent(graphics);
             Graphics2D g = (Graphics2D) graphics.create();
             g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -402,31 +401,32 @@ private void holdPiece() {
             g.setColor(new Color(7, 9, 14));
             g.fillRect(boardX, boardY, boardPixelWidth, boardPixelHeight);
             for (int row = 0; row < BOARD_HEIGHT; row++) {
-                    for (int column = 0; column < BOARD_WIDTH; column++) {
-                            int x = boardX + column * TILE_SIZE;
-                            int y = boardY + row * TILE_SIZE;
-                            if (board[row][column] != 0) {
-                                    drawTile(g, x, y, board[row][column], false);
-                            } else {
-                                    g.setColor(new Color(29, 34, 44));
-                                    g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
-                            }
+                for (int column = 0; column < BOARD_WIDTH; column++) {
+                    int x = boardX + column * TILE_SIZE;
+                    int y = boardY + row * TILE_SIZE;
+                    if (board[row][column] != 0) {
+                        drawTile(g, x, y, board[row][column], false);
+                    } else {
+                        g.setColor(new Color(29, 34, 44));
+                        g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
                     }
+                }
             }
             if (currentPiece != null && !isGameOver) {
-                    int ghostY = getGhostY();
-                    if (ghostY != currentPiece.getY()) {
-                            drawPiece(g, currentPiece, boardX, boardY, ghostY, true);
-                    }
-                    drawPiece(g, currentPiece, boardX, boardY, currentPiece.getY(), false);
+                int ghostY = getGhostY();
+                if (ghostY != currentPiece.getY()) {
+                    drawPiece(g, currentPiece, boardX, boardY, ghostY, true);
+                }
+                drawPiece(g, currentPiece, boardX, boardY, currentPiece.getY(), false);
             }
             g.setColor(new Color(85, 98, 118));
             g.drawRect(boardX, boardY, boardPixelWidth, boardPixelHeight);
             drawSidebar(g, sideX, boardY);
             if (isPaused || isGameOver) {
-                    drawOverlay(g, boardX, boardY, boardPixelWidth, boardPixelHeight);
+                drawOverlay(g, boardX, boardY, boardPixelWidth, boardPixelHeight);
             }
             g.dispose();
+        }
     }
 
     private void drawPiece(Graphics2D g, Tetromino piece, int boardX, int boardY, int pieceY, boolean ghost) {
@@ -532,4 +532,3 @@ private void holdPiece() {
 
 
 
-}
