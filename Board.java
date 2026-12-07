@@ -1,6 +1,10 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.PrintWriter;
 import java.awt.event.ActionListener;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -31,6 +35,7 @@ public class Board extends JPanel implements ActionListener {
     private JButton pauseButton;
     private int heldType = -1;
     private int score;
+    private int highScore = loadHighScore();
     private int lines;
     private int level = 1;
     private boolean canHold = true;
@@ -352,7 +357,31 @@ private void holdPiece() {
             return ghostY;
     }
 
+    private File getHighScoreFile() {
+            return new File(System.getProperty("user.home"), ".tetris-high-score");
+    }
+
+    private int loadHighScore() {
+            try (BufferedReader reader = new BufferedReader(new FileReader(getHighScoreFile()))) {
+                    return Integer.parseInt(reader.readLine().trim());
+            } catch (Exception ignored) {
+                    return 0;
+            }
+    }
+
+    private void updateHighScore() {
+            if (score <= highScore) {
+                    return;
+            }
+            highScore = score;
+            try (PrintWriter writer = new PrintWriter(getHighScoreFile())) {
+                    writer.println(highScore);
+            } catch (Exception ignored) {
+            }
+    }
+
     private void refresh() {
+            updateHighScore();
             if (gameCanvas != null) {
                     gameCanvas.repaint();
             }
@@ -395,9 +424,10 @@ private void holdPiece() {
             g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 17));
             g.drawString("TETRIS", boardX, 26);
             g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 11));
-            g.drawString("SCORE " + score, 98, 25);
-            g.drawString("LINES " + lines, 190, 25);
-            g.drawString("LV " + level, 280, 25);
+            g.drawString("SCORE " + score, 74, 25);
+            g.drawString("LINES " + lines, 155, 25);
+            g.drawString("LV " + level, 222, 25);
+            g.drawString("BEST " + highScore, 264, 25);
             g.setColor(new Color(7, 9, 14));
             g.fillRect(boardX, boardY, boardPixelWidth, boardPixelHeight);
             for (int row = 0; row < BOARD_HEIGHT; row++) {
@@ -508,27 +538,3 @@ private void holdPiece() {
         }
     
 }
-
-
-
-
-
-    
-
-
-
-    
-
-
-
-
-
-
-
-   
-
-
-
-
-
-
