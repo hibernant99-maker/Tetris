@@ -431,45 +431,45 @@ private void holdPiece() {
             g.setColor(new Color(7, 9, 14));
             g.fillRect(boardX, boardY, boardPixelWidth, boardPixelHeight);
             for (int row = 0; row < BOARD_HEIGHT; row++) {
-                for (int column = 0; column < BOARD_WIDTH; column++) {
-                    int x = boardX + column * TILE_SIZE;
-                    int y = boardY + row * TILE_SIZE;
-                    if (board[row][column] != 0) {
-                        drawTile(g, x, y, board[row][column], false);
-                    } else {
-                        g.setColor(new Color(29, 34, 44));
-                        g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
-                    }
-                }
-            }
+            for (int column = 0; column < BOARD_WIDTH; column++) {
+            int x = boardX + column * TILE_SIZE;
+            int y = boardY + row * TILE_SIZE;
+            if (board[row][column] != 0) {
+            drawTile(g, x, y, board[row][column], false);
+        }   else {
+            g.setColor(new Color(29, 34, 44));
+            g.drawRect(x, y, TILE_SIZE, TILE_SIZE);
+        }
+        }
+        }
             if (currentPiece != null && !isGameOver) {
-                int ghostY = getGhostY();
-                if (ghostY != currentPiece.getY()) {
-                    drawPiece(g, currentPiece, boardX, boardY, ghostY, true);
-                }
-                drawPiece(g, currentPiece, boardX, boardY, currentPiece.getY(), false);
-            }
+            int ghostY = getGhostY();
+            if (ghostY != currentPiece.getY()) {
+            drawPiece(g, currentPiece, boardX, boardY, ghostY, true);
+        }
+            drawPiece(g, currentPiece, boardX, boardY, currentPiece.getY(), false);
+        }
             g.setColor(new Color(85, 98, 118));
             g.drawRect(boardX, boardY, boardPixelWidth, boardPixelHeight);
             drawSidebar(g, sideX, boardY);
             if (isPaused || isGameOver) {
-                drawOverlay(g, boardX, boardY, boardPixelWidth, boardPixelHeight);
-            }
+            drawOverlay(g, boardX, boardY, boardPixelWidth, boardPixelHeight);
+        }
             g.dispose();
         }
-    }
+        }
 
     private void drawPiece(Graphics2D g, Tetromino piece, int boardX, int boardY, int pieceY, boolean ghost) {
             int[][] shape = piece.getShape();
             for (int row = 0; row < shape.length; row++) {
-                    for (int column = 0; column < shape[row].length; column++) {
-                            if (shape[row][column] != 0) {
-                                    drawTile(g, boardX + (piece.getX() + column) * TILE_SIZE,
-                                                    boardY + (pieceY + row) * TILE_SIZE, piece.getColorIndex(), ghost);
-                            }
-                    }
-            }
-    }
+            for (int column = 0; column < shape[row].length; column++) {
+            if (shape[row][column] != 0) {
+            drawTile(g, boardX + (piece.getX() + column) * TILE_SIZE,
+            boardY + (pieceY + row) * TILE_SIZE, piece.getColorIndex(), ghost);
+        }
+        }
+        }
+        }
 
     private void drawTile(Graphics2D g, int x, int y, int colorIndex, boolean ghost) {
             Color color = COLORS[colorIndex - 1];
